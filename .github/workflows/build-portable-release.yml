@@ -1,0 +1,111 @@
+name: Build & Package ComfyUI Upscale Portable
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      build_full_portable:
+        description: "Also build full Windows Portable runtime with embedded Python + PyTorch CUDA 12.8 (~4GB split 7z)"
+        type: boolean
+        required: false
+        default: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: meta
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "push") {
+            $tag = "${{ github.ref_name }}"
+          } else {
+            $tag = "${{ inputs.release_tag }}"
+          }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Clone ComfyUI and ComfyUI-VOSR2
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "stage\ComfyUI-Upscale-Kit" | Out-Null
+          git clone --depth 1 https://github.com/Comfy-Org/ComfyUI.git "stage\ComfyUI-Upscale-Kit\ComfyUI"
+          git clone --depth 1 https://github.com/ylchen333/ComfyUI-VOSR2.git "stage\ComfyUI-Upscale-Kit\ComfyUI\custom_nodes\ComfyUI-VOSR2"
+          New-Item -ItemType Directory -Force -Path "stage\ComfyUI-Upscale-Kit\ComfyUI\user\default\workflows" | Out-Null
+          Copy-Item "workflows\*.json" "stage\ComfyUI-Upscale-Kit\ComfyUI\user\default\workflows\" -Force
+          Copy-Item "workflows" "stage\ComfyUI-Upscale-Kit\workflows" -Recurse -Force
+          Copy-Item "scripts" "stage\ComfyUI-Upscale-Kit\scripts" -Recurse -Force
+          Copy-Item "install_env.bat", "download_models.bat", "start_comfyui.bat", "README.md" "stage\ComfyUI-Upscale-Kit\" -Force
+
+      - name: Build Lite Kit ZIP (source + workflows + scripts)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release_assets" | Out-Null
+          7z a -tzip -mx=7 "release_assets\ComfyUI-Upscale-Lite-Kit-${{ steps.meta.outputs.tag }}.zip" ".\stage\ComfyUI-Upscale-Kit\*"
+
+      - name: Build Full Windows Portable Runtime (Embedded Python 3.12 + PyTorch CUDA 12.8)
+        if: ${{ github.event_name == 'push' || inputs.build_full_portable }}
+        shell: pwsh
+        run: |
+          $root = "stage\ComfyUI-Upscale-Kit"
+          $pyDir = "$root\python_embeded"
+          New-Item -ItemType Directory -Force -Path $pyDir | Out-Null
+
+          # 1. Download official Windows Embeddable Python 3.12.10
+          $pyUrl = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
+          Invoke-WebRequest -Uri $pyUrl -OutFile "python-embed.zip"
+          Expand-Archive -Path "python-embed.zip" -DestinationPath $pyDir -Force
+          Remove-Item "python-embed.zip" -Force
+
+          # Enable site-packages & ComfyUI path in python312._pth
+          $pthFile = Join-Path $pyDir "python312._pth"
+          $pthContent = Get-Content $pthFile -Raw
+          $pthContent = $pthContent -replace '#import site', "..\ComfyUI`nimport site"
+          Set-Content -Path $pthFile -Value $pthContent -Encoding ASCII
+
+          # 2. Bootstrap pip
+          Invoke-WebRequest -Uri "https://bootstrap.pypa.io/get-pip.py" -OutFile "get-pip.py"
+          & "$pyDir\python.exe" get-pip.py --no-warn-script-location
+          Remove-Item "get-pip.py" -Force
+
+          # 3. Install PyTorch CUDA 12.8 + ComfyUI + VOSR2 dependencies (no pip cache to save disk)
+          & "$pyDir\python.exe" -m pip install --no-cache-dir --no-warn-script-location torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+          & "$pyDir\python.exe" -m pip install --no-cache-dir --no-warn-script-location -r "$root\ComfyUI\requirements.txt" -r "$root\ComfyUI\custom_nodes\ComfyUI-VOSR2\requirements.txt" huggingface_hub hf_transfer
+
+          # 4. Strip .git directories to keep portable archive lean
+          Remove-Item -Recurse -Force "$root\ComfyUI\.git" -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force "$root\ComfyUI\custom_nodes\ComfyUI-VOSR2\.git" -ErrorAction SilentlyContinue
+
+          # 5. Split archive into <1.8GB volumes to comply with GitHub Releases 2GB per-file limit
+          7z a -t7z -mx=3 -v1800m "release_assets\ComfyUI-Upscale-Portable-cu128-${{ steps.meta.outputs.tag }}.7z" ".\stage\ComfyUI-Upscale-Kit\*"
+
+      - name: Upload GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ComfyUI Image Upscale Portable (${{ steps.meta.outputs.tag }})
+          generate_release_notes: true
+          body: |
+            ### 包含内容
+            - **ComfyUI**（原生支持 **SeedVR2 3B INT8** 图像超分）
+            - **ComfyUI-VOSR2**（**VOSR 2.0 1.4B** 一步超分）
+            - 3 套预置工作流（SeedVR2 3B / VOSR2 1.4B / 双模型滑动对比）
+
+            ### 其他电脑使用方法
+            1. 下载 `ComfyUI-Upscale-Portable-cu128-*.7z.001` 等全部卷并用 7-Zip 解压（免装 Python/CUDA 环境）；或下载轻量版 `Lite-Kit.zip` 后先运行 `install_env.bat`。
+            2. 双击 `download_models.bat` 下载 SeedVR2 3B INT8 + VOSR2 1.4B 权重（国内网络可用命令行执行 `download_models.bat --mirror`）。
+            3. 双击 `start_comfyui.bat` 启动浏览器即可在左侧 Workflows 列表直接使用。
+          files: |
+            release_assets/*

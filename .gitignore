@@ -1,0 +1,10 @@
+# Local ComfyUI runtime & downloaded models (built via install_env.bat or GitHub Actions)
+ComfyUI/
+*.log
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.7z*
+*.zip
