@@ -25,9 +25,12 @@ if not exist "ComfyUI\.venv\Scripts\python.exe" (
 uv pip install --python ComfyUI\.venv\Scripts\python.exe torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
 uv pip install --python ComfyUI\.venv\Scripts\python.exe -r ComfyUI\requirements.txt -r ComfyUI\custom_nodes\ComfyUI-VOSR2\requirements.txt huggingface_hub hf_transfer
 
-echo [4/4] Installing ready-to-use workflows...
+echo [4/4] Installing ready-to-use workflows and enabling Nodes 2.0 (for ImageCompare)...
 if not exist "ComfyUI\user\default\workflows" mkdir "ComfyUI\user\default\workflows"
 copy /Y "workflows\*.json" "ComfyUI\user\default\workflows\" >nul
+if not exist "ComfyUI\user\default\comfy.settings.json" (
+    echo {"Comfy.VueNodes.Enabled": true}> "ComfyUI\user\default\comfy.settings.json"
+)
 
 echo.
 echo Environment ready! Next: run download_models.bat, then start_comfyui.bat.

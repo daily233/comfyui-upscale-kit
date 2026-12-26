@@ -45,6 +45,7 @@ jobs:
           git clone --depth 1 https://github.com/ylchen333/ComfyUI-VOSR2.git "stage\ComfyUI-Upscale-Kit\ComfyUI\custom_nodes\ComfyUI-VOSR2"
           New-Item -ItemType Directory -Force -Path "stage\ComfyUI-Upscale-Kit\ComfyUI\user\default\workflows" | Out-Null
           Copy-Item "workflows\*.json" "stage\ComfyUI-Upscale-Kit\ComfyUI\user\default\workflows\" -Force
+          Set-Content -Path "stage\ComfyUI-Upscale-Kit\ComfyUI\user\default\comfy.settings.json" -Value '{"Comfy.VueNodes.Enabled": true}' -Encoding UTF8
           Copy-Item "workflows" "stage\ComfyUI-Upscale-Kit\workflows" -Recurse -Force
           Copy-Item "scripts" "stage\ComfyUI-Upscale-Kit\scripts" -Recurse -Force
           Copy-Item "install_env.bat", "download_models.bat", "start_comfyui.bat", "README.md" "stage\ComfyUI-Upscale-Kit\" -Force
