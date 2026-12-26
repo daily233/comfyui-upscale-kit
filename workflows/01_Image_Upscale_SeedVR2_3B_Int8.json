@@ -7,8 +7,9 @@
     {
       "id": 1,
       "type": "LoadImage",
+      "title": "1. 上传待放大图片 (LoadImage)",
       "pos": [60, 120],
-      "size": [320, 360],
+      "size": [340, 380],
       "flags": {},
       "order": 0,
       "mode": 0,
@@ -17,14 +18,15 @@
         { "name": "IMAGE", "type": "IMAGE", "links": [1, 17] },
         { "name": "MASK", "type": "MASK", "links": [2] }
       ],
-      "properties": { "Node name for S&R": "LoadImage" },
-      "widgets_values": ["sample_lr.png", "image"]
+      "properties": { "Node name for S&R": "LoadImage", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["sample_lr.png", "image"],
+      "widgets_values_named": { "image": "sample_lr.png", "upload": "image" }
     },
     {
       "id": 2,
       "type": "JoinImageWithAlpha",
-      "pos": [430, 120],
-      "size": [240, 60],
+      "pos": [450, 80],
+      "size": [260, 70],
       "flags": {},
       "order": 1,
       "mode": 0,
@@ -35,31 +37,63 @@
       "outputs": [
         { "name": "IMAGE", "type": "IMAGE", "links": [3] }
       ],
-      "properties": { "Node name for S&R": "JoinImageWithAlpha" },
+      "properties": { "Node name for S&R": "JoinImageWithAlpha", "cnr_id": "comfy-core", "ver": "0.27.0" },
       "widgets_values": []
     },
     {
       "id": 3,
       "type": "ResizeImageMaskNode",
-      "pos": [430, 230],
-      "size": [280, 110],
+      "title": "2. 设置放大倍数 / 目标分辨率",
+      "pos": [450, 200],
+      "size": [320, 150],
       "flags": {},
       "order": 2,
       "mode": 0,
       "inputs": [
-        { "name": "input", "type": "IMAGE,MASK", "link": 3 }
+        {
+          "localized_name": "input",
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 3
+        },
+        {
+          "localized_name": "resize_type",
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": { "name": "resize_type" },
+          "link": null
+        },
+        {
+          "localized_name": "multiplier",
+          "name": "resize_type.multiplier",
+          "type": "FLOAT",
+          "widget": { "name": "resize_type.multiplier" },
+          "link": null
+        },
+        {
+          "localized_name": "scale_method",
+          "name": "scale_method",
+          "type": "COMBO",
+          "widget": { "name": "scale_method" },
+          "link": null
+        }
       ],
       "outputs": [
-        { "name": "resized", "type": "IMAGE", "links": [4, 15] }
+        { "localized_name": "resized", "name": "resized", "type": "IMAGE", "links": [4, 15] }
       ],
-      "properties": { "Node name for S&R": "ResizeImageMaskNode" },
-      "widgets_values": ["scale by multiplier", 4, "lanczos"]
+      "properties": { "Node name for S&R": "ResizeImageMaskNode", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["scale by multiplier", 4, "lanczos"],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.multiplier": 4,
+        "scale_method": "lanczos"
+      }
     },
     {
       "id": 4,
       "type": "SeedVR2Preprocess",
-      "pos": [430, 390],
-      "size": [280, 60],
+      "pos": [450, 400],
+      "size": [300, 70],
       "flags": {},
       "order": 3,
       "mode": 0,
@@ -69,14 +103,14 @@
       "outputs": [
         { "name": "images", "type": "IMAGE", "links": [5] }
       ],
-      "properties": { "Node name for S&R": "SeedVR2Preprocess" },
+      "properties": { "Node name for S&R": "SeedVR2Preprocess", "cnr_id": "comfy-core", "ver": "0.27.0" },
       "widgets_values": []
     },
     {
       "id": 5,
       "type": "UNETLoader",
-      "pos": [770, 40],
-      "size": [300, 90],
+      "pos": [820, 40],
+      "size": [320, 100],
       "flags": {},
       "order": 4,
       "mode": 0,
@@ -84,14 +118,18 @@
       "outputs": [
         { "name": "MODEL", "type": "MODEL", "links": [8, 9] }
       ],
-      "properties": { "Node name for S&R": "UNETLoader" },
-      "widgets_values": ["seedvr2_3b_int8_convrot.safetensors", "default"]
+      "properties": { "Node name for S&R": "UNETLoader", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["seedvr2_3b_int8_convrot.safetensors", "default"],
+      "widgets_values_named": {
+        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
     },
     {
       "id": 6,
       "type": "VAELoader",
-      "pos": [770, 180],
-      "size": [300, 70],
+      "pos": [820, 190],
+      "size": [320, 80],
       "flags": {},
       "order": 5,
       "mode": 0,
@@ -99,14 +137,15 @@
       "outputs": [
         { "name": "VAE", "type": "VAE", "links": [6, 14] }
       ],
-      "properties": { "Node name for S&R": "VAELoader" },
-      "widgets_values": ["seedvr2_ema_vae_fp16.safetensors"]
+      "properties": { "Node name for S&R": "VAELoader", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["seedvr2_ema_vae_fp16.safetensors"],
+      "widgets_values_named": { "vae_name": "seedvr2_ema_vae_fp16.safetensors" }
     },
     {
       "id": 7,
       "type": "VAEEncodeTiled",
-      "pos": [770, 300],
-      "size": [300, 160],
+      "pos": [820, 320],
+      "size": [320, 180],
       "flags": {},
       "order": 6,
       "mode": 0,
@@ -117,14 +156,20 @@
       "outputs": [
         { "name": "LATENT", "type": "LATENT", "links": [7, 12] }
       ],
-      "properties": { "Node name for S&R": "VAEEncodeTiled" },
-      "widgets_values": [512, 128, 64, 8]
+      "properties": { "Node name for S&R": "VAEEncodeTiled", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": [512, 128, 64, 8],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
     },
     {
       "id": 8,
       "type": "SeedVR2Conditioning",
-      "pos": [1130, 80],
-      "size": [270, 80],
+      "pos": [1200, 80],
+      "size": [270, 90],
       "flags": {},
       "order": 7,
       "mode": 0,
@@ -136,14 +181,14 @@
         { "name": "positive", "type": "CONDITIONING", "links": [10] },
         { "name": "negative", "type": "CONDITIONING", "links": [11] }
       ],
-      "properties": { "Node name for S&R": "SeedVR2Conditioning" },
+      "properties": { "Node name for S&R": "SeedVR2Conditioning", "cnr_id": "comfy-core", "ver": "0.27.0" },
       "widgets_values": []
     },
     {
       "id": 9,
       "type": "KSampler",
-      "pos": [1460, 80],
-      "size": [300, 290],
+      "pos": [1520, 80],
+      "size": [300, 310],
       "flags": {},
       "order": 8,
       "mode": 0,
@@ -156,14 +201,23 @@
       "outputs": [
         { "name": "LATENT", "type": "LATENT", "links": [13] }
       ],
-      "properties": { "Node name for S&R": "KSampler" },
-      "widgets_values": [42, "fixed", 1, 1, "euler", "simple", 1]
+      "properties": { "Node name for S&R": "KSampler", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": [42, "fixed", 1, 1, "euler", "simple", 1],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 1,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
     },
     {
       "id": 10,
       "type": "VAEDecodeTiled",
-      "pos": [1820, 80],
-      "size": [280, 160],
+      "pos": [1880, 80],
+      "size": [280, 180],
       "flags": {},
       "order": 9,
       "mode": 0,
@@ -174,14 +228,21 @@
       "outputs": [
         { "name": "IMAGE", "type": "IMAGE", "links": [16] }
       ],
-      "properties": { "Node name for S&R": "VAEDecodeTiled" },
-      "widgets_values": [512, 128, 64, 8]
+      "properties": { "Node name for S&R": "VAEDecodeTiled", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": [512, 128, 64, 8],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      }
     },
     {
       "id": 11,
       "type": "SeedVR2PostProcessing",
-      "pos": [1820, 290],
-      "size": [300, 110],
+      "title": "3. 色彩校准 (lab / wavelet / none)",
+      "pos": [1880, 310],
+      "size": [320, 120],
       "flags": {},
       "order": 10,
       "mode": 0,
@@ -192,14 +253,15 @@
       "outputs": [
         { "name": "images", "type": "IMAGE", "links": [18, 19] }
       ],
-      "properties": { "Node name for S&R": "SeedVR2PostProcessing" },
-      "widgets_values": ["lab"]
+      "properties": { "Node name for S&R": "SeedVR2PostProcessing", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["lab"],
+      "widgets_values_named": { "color_correction_method": "lab" }
     },
     {
       "id": 12,
       "type": "SaveImage",
-      "pos": [2180, 80],
-      "size": [340, 380],
+      "pos": [2260, 80],
+      "size": [360, 400],
       "flags": {},
       "order": 11,
       "mode": 0,
@@ -207,14 +269,16 @@
         { "name": "images", "type": "IMAGE", "link": 18 }
       ],
       "outputs": [],
-      "properties": { "Node name for S&R": "SaveImage" },
-      "widgets_values": ["seedvr2_3b/upscale"]
+      "properties": { "Node name for S&R": "SaveImage", "cnr_id": "comfy-core", "ver": "0.27.0" },
+      "widgets_values": ["seedvr2_3b/upscale"],
+      "widgets_values_named": { "filename_prefix": "seedvr2_3b/upscale" }
     },
     {
       "id": 13,
       "type": "ImageCompare",
-      "pos": [2560, 80],
-      "size": [420, 380],
+      "title": "原图 vs SeedVR2 3B 对比",
+      "pos": [2660, 80],
+      "size": [440, 400],
       "flags": {},
       "order": 12,
       "mode": 0,
@@ -223,7 +287,7 @@
         { "name": "image_b", "type": "IMAGE", "link": 19 }
       ],
       "outputs": [],
-      "properties": { "Node name for S&R": "ImageCompare" },
+      "properties": { "Node name for S&R": "ImageCompare", "cnr_id": "comfy-core", "ver": "0.27.0" },
       "widgets_values": []
     }
   ],
@@ -252,7 +316,7 @@
     {
       "id": 1,
       "title": "SeedVR2 3B INT8 Image Upscale (Tiled VAE, 16GB VRAM Safe)",
-      "bounding": [40, 0, 2970, 520],
+      "bounding": [40, 0, 3090, 540],
       "color": "#3f789e"
     }
   ],
