@@ -100,9 +100,9 @@ jobs:
           generate_release_notes: true
           body: |
             ### 包含内容
-            - **ComfyUI**（原生支持 **SeedVR2 7B INT8** 图像超分）
+            - **ComfyUI**（原生支持 **SeedVR2 7B INT8** 图像与视频超分）
             - **ComfyUI-VOSR2**（**VOSR 2.0 1.4B** 一步超分）
-            - 3 套预置工作流（SeedVR2 7B / VOSR2 1.4B / 双模型滑动对比）
+            - 5 套预置工作流（图像：SeedVR2 7B / VOSR2 1.4B / 双模型对比；视频：SeedVR2 7B / VOSR2 1.4B，保留原声音轨）
 
             ### 其他电脑使用方法
             1. 下载 `ComfyUI-Upscale-Portable-cu128-*.7z.001` 等全部卷并用 7-Zip 解压（免装 Python/CUDA 环境）；或下载轻量版 `Lite-Kit.zip` 后先运行 `install_env.bat`。
