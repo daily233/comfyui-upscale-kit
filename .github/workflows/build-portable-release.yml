@@ -100,13 +100,13 @@ jobs:
           generate_release_notes: true
           body: |
             ### 包含内容
-            - **ComfyUI**（原生支持 **SeedVR2 3B INT8** 图像超分）
+            - **ComfyUI**（原生支持 **SeedVR2 7B INT8** 图像超分）
             - **ComfyUI-VOSR2**（**VOSR 2.0 1.4B** 一步超分）
-            - 3 套预置工作流（SeedVR2 3B / VOSR2 1.4B / 双模型滑动对比）
+            - 3 套预置工作流（SeedVR2 7B / VOSR2 1.4B / 双模型滑动对比）
 
             ### 其他电脑使用方法
             1. 下载 `ComfyUI-Upscale-Portable-cu128-*.7z.001` 等全部卷并用 7-Zip 解压（免装 Python/CUDA 环境）；或下载轻量版 `Lite-Kit.zip` 后先运行 `install_env.bat`。
-            2. 双击 `download_models.bat` 下载 SeedVR2 3B INT8 + VOSR2 1.4B 权重（国内网络可用命令行执行 `download_models.bat --mirror`）。
+            2. 双击 `download_models.bat` 下载 SeedVR2 7B INT8 + VOSR2 1.4B 权重（国内网络可用命令行执行 `download_models.bat --mirror`）。
             3. 双击 `start_comfyui.bat` 启动浏览器即可在左侧 Workflows 列表直接使用。
           files: |
             release_assets/*

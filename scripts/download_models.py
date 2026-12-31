@@ -1,4 +1,4 @@
-"""Download SeedVR2 3B INT8 + VAE and VOSR 2.0 (1.4B) weights into ComfyUI/models.
+"""Download SeedVR2 7B INT8 + VAE and VOSR 2.0 (1.4B) weights into ComfyUI/models.
 
 Uses direct multi-connection HTTP Range downloads (bypassing hf_xet stalls) with
 automatic retries and optional ModelScope / hf-mirror.com acceleration.
@@ -115,7 +115,7 @@ def download_url(url: str, dest: Path, workers: int = 8) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download SeedVR2 3B INT8 and VOSR2 1.4B models.")
+    parser = argparse.ArgumentParser(description="Download SeedVR2 7B INT8 and VOSR2 1.4B models.")
     parser.add_argument(
         "--models-dir",
         default=str(Path(__file__).resolve().parent.parent / "ComfyUI" / "models"),
@@ -140,9 +140,9 @@ def main() -> None:
     models_dir.mkdir(parents=True, exist_ok=True)
 
     if args.only in ("all", "seedvr2"):
-        print("=== [1/2] Downloading SeedVR2 3B INT8 & VAE ===", flush=True)
+        print("=== [1/2] Downloading SeedVR2 7B INT8 & VAE ===", flush=True)
         for repo_file in [
-            "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+            "diffusion_models/seedvr2_7b_int8_convrot.safetensors",
             "vae/seedvr2_ema_vae_fp16.safetensors",
         ]:
             target = models_dir / repo_file

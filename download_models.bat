@@ -11,7 +11,7 @@ if not exist "%PY%" (
     exit /b 1
 )
 
-echo Download SeedVR2 3B INT8 + VOSR2 1.4B models (~10.7 GB total).
+echo Download SeedVR2 7B INT8 + VOSR2 1.4B models (~15.5 GB total).
 echo Pass --mirror to use https://hf-mirror.com
 "%PY%" scripts\download_models.py %*
 pause

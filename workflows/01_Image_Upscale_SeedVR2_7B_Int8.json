@@ -119,9 +119,9 @@
         { "name": "MODEL", "type": "MODEL", "links": [8, 9] }
       ],
       "properties": { "Node name for S&R": "UNETLoader", "cnr_id": "comfy-core", "ver": "0.27.0" },
-      "widgets_values": ["seedvr2_3b_int8_convrot.safetensors", "default"],
+      "widgets_values": ["seedvr2_7b_int8_convrot.safetensors", "default"],
       "widgets_values_named": {
-        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "unet_name": "seedvr2_7b_int8_convrot.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -270,13 +270,13 @@
       ],
       "outputs": [],
       "properties": { "Node name for S&R": "SaveImage", "cnr_id": "comfy-core", "ver": "0.27.0" },
-      "widgets_values": ["seedvr2_3b/upscale"],
-      "widgets_values_named": { "filename_prefix": "seedvr2_3b/upscale" }
+      "widgets_values": ["seedvr2_7b/upscale"],
+      "widgets_values_named": { "filename_prefix": "seedvr2_7b/upscale" }
     },
     {
       "id": 13,
       "type": "ImageCompare",
-      "title": "原图 vs SeedVR2 3B 对比",
+      "title": "原图 vs SeedVR2 7B 对比",
       "pos": [2660, 80],
       "size": [440, 400],
       "flags": {},
@@ -315,7 +315,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "SeedVR2 3B INT8 Image Upscale (Tiled VAE, 16GB VRAM Safe)",
+      "title": "SeedVR2 7B INT8 Image Upscale (Tiled VAE, 16GB VRAM Safe)",
       "bounding": [40, 0, 3090, 540],
       "color": "#3f789e"
     }

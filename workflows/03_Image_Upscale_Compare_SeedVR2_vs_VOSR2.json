@@ -119,9 +119,9 @@
         { "name": "MODEL", "type": "MODEL", "links": [8, 9] }
       ],
       "properties": { "Node name for S&R": "UNETLoader", "cnr_id": "comfy-core", "ver": "0.27.0" },
-      "widgets_values": ["seedvr2_3b_int8_convrot.safetensors", "default"],
+      "widgets_values": ["seedvr2_7b_int8_convrot.safetensors", "default"],
       "widgets_values_named": {
-        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "unet_name": "seedvr2_7b_int8_convrot.safetensors",
         "weight_dtype": "default"
       }
     },
@@ -269,8 +269,8 @@
       ],
       "outputs": [],
       "properties": { "Node name for S&R": "SaveImage", "cnr_id": "comfy-core", "ver": "0.27.0" },
-      "widgets_values": ["compare/seedvr2_3b"],
-      "widgets_values_named": { "filename_prefix": "compare/seedvr2_3b" }
+      "widgets_values": ["compare/seedvr2_7b"],
+      "widgets_values_named": { "filename_prefix": "compare/seedvr2_7b" }
     },
     {
       "id": 13,
@@ -341,7 +341,7 @@
       "flags": {},
       "order": 15,
       "mode": 0,
-      "title": "A: SeedVR2 3B INT8  vs  B: VOSR2 1.4B",
+      "title": "A: SeedVR2 7B INT8  vs  B: VOSR2 1.4B",
       "inputs": [
         { "name": "image_a", "type": "IMAGE", "link": 22 },
         { "name": "image_b", "type": "IMAGE", "link": 23 }
@@ -378,7 +378,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "Branch A: SeedVR2 3B INT8 (Tiled VAE)",
+      "title": "Branch A: SeedVR2 7B INT8 (Tiled VAE)",
       "bounding": [420, 0, 2200, 480],
       "color": "#3f789e"
     },
